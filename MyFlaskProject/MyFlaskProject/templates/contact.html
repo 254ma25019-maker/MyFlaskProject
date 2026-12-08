@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Flask Web Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <a href="{{ url_for('home') }}" class="logo">My<span>Flask</span>App</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+  <nav id="navLinks">
+    <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' }}">Home</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' }}">About</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' }}">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="page narrow">
+    <h1>Contact Us</h1>
+    <p>Have a question? Send us a message and we'll get back to you.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}<div class="flash {{ category }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <div id="jsMessage" class="flash success hidden"></div>
+    <form id="contactForm" method="POST" action="{{ url_for('contact') }}" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" maxlength="100" placeholder="Your name" value="{{ name or '' }}">
+      <small class="error-text" id="nameError"></small>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" maxlength="255" placeholder="you@example.com" value="{{ email or '' }}">
+      <small class="error-text" id="emailError"></small>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Write your message...">{{ message or '' }}</textarea>
+      <small class="error-text" id="messageError"></small>
+
+      <button type="submit" class="btn btn-primary full">Send Message</button>
+    </form>
+  </section>
+</main>
+<footer class="footer">
+  <p>&copy; 2026 My Flask Web Application &middot; Built with Flask, HTML, CSS &amp; JavaScript</p>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
